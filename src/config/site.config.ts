@@ -35,7 +35,10 @@ export const siteConfig = defineSiteConfig(
       // Adresse du siège (communiquée par le client le 2026-11-09) : affichée dans les mentions légales
       // et le pied de page, et transmise à Google.
       address: { street: "Chemin du plan du port", postalCode: "83400", city: "Hyères" },
-      // Facultatifs (voir site.schema.ts) : `hours`, `googleBusinessUrl` (lien de la fiche Google Business).
+      // Fiche Google Business (identifiant public de la fiche) : transmise à Google dans la fiche
+      // entreprise du site (`sameAs`), pour relier les deux.
+      googleBusinessUrl: "https://www.google.com/maps?cid=4520590126585979559",
+      // Facultatif (voir site.schema.ts) : `hours`.
     },
     area: {
       baseCity: "Marseille",

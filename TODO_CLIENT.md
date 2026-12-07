@@ -24,7 +24,7 @@ Légende : 🔴 bloque une phase · 🟡 nécessaire avant mise en ligne · ⚪ 
 | `TODO_EMAIL` | Email public | 🔴 phase 2 |
 | `TODO_WHATSAPP` | Numéro WhatsApp + message pré-rempli souhaité | 🟡 |
 | `contact.hours` | Horaires d'ouverture / joignabilité (facultatif : non affiché pour l'instant) | ⚪ |
-| `contact.googleBusinessUrl` | URL de la fiche Google Business + lien direct « laisser un avis » (facultatif ; transmis à Google s'il est renseigné) | ⚪ |
+| ✅ `contact.googleBusinessUrl` | Fiche Google reliée au site (2026-12-07). Lien direct « laisser un avis » : https://g.page/r/CaeiS97EXLw-EBM/review (à envoyer aux vrais clients, sans contrepartie). | fait |
 | `TODO_SOCIALS` | Liens réseaux sociaux existants | ⚪ |
 | `TODO_CALENDAR_URL` | Lien Cal.com/Calendly pour les visites techniques | ⚪ |
 | ~~`TODO_CALLBACK_DELAY`~~ | ✅ Délai de rappel affiché : **« sous 48 h »** (`promise.callbackDelay`). L'équipe s'engage à le tenir. | fait |
