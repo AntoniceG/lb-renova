@@ -97,6 +97,7 @@ manque ; `--force` refait tout, environ 4 minutes), puis ajouter leur descriptio
 - **Soumission** (`app/devis/actions.ts` puis `lib/leads/submit.ts`) : validation, champ piège, Turnstile, anti-doublon (même email + même projet en 10 min), enregistrement dans Supabase **avant** tout envoi, puis (après la réponse) email de confirmation, email de notification et webhook n8n. Succès et échecs sont consignés dans `lead_events`, sans donnée personnelle.
 - **`/merci`** : page de remerciement, `noindex`, destinée à la mesure de conversion (phase 8).
 - **Base** : `supabase/migrations/` (tables `leads`, `lead_events`, `admin_profiles`, RLS fermée au public ; seul le serveur écrit avec la clé service_role). `supabase/optional/` : purge quotidienne à planifier (pg_cron) après validation des durées de conservation.
+- **Base gardée active** : le plan gratuit de Supabase met la base en pause après environ une semaine d'inactivité (le formulaire échoue alors). `vercel.json` appelle `/api/keep-alive` chaque jour à 6 h UTC, en production uniquement. `CRON_SECRET` (facultatif, dans Vercel) réserve cette adresse à la tâche planifiée.
 - **n8n** : `n8n/lead-intake.workflow.json` et contrat dans `docs/N8N_WEBHOOK.md`.
 - **Tests locaux sans vrai Turnstile** : lancer `npm run dev` avec `NEXT_PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA` et `TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA` (clés de test Cloudflare qui valident toujours).
 
